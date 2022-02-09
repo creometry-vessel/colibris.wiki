@@ -22,6 +22,8 @@
 * appointment:
    * id: String
    * userId: String
-   * shift: String enum  // [morning, evening]
-   * status: String enum  // [pending, success, error]
+   * shift: String  // enum [morning, evening]
+   * status: String // enum [pending, success, error]
    * address: Address
+   * timestamp: Date
+
