@@ -29,20 +29,9 @@ components:
         - id
         - phone
         - name
-    location:
+    address:
       type: object
       properties:
-        id: 
-          type: string
-          format: uuid
-        name:
-          type: string
-        managers:
-          type: array
-          minItems: 1
-          maxItems: 2
-          items: 
-            $ref: '#/components/schemas/user'
         addressType:
           type: string
           nullable: true
@@ -54,11 +43,40 @@ components:
         streetNumber:
           type: number
           format: int16
-        longLat: 
-          type: array
-          items:
-            type: number
-            format: float64       
+          nullable: true
+        streetName:
+          type: string
+          nullable: true
+        state:
+          type: string
+          enum: [states]
+        city: 
+          type: string
+          enum: [cities]
+        zipCode:
+          type: number
+          format: int16     
+    location:
+      allOf:
+        - $ref: '#/components/schemas/address'
+        - type: object
+          properties:
+            id: 
+              type: string
+              format: uuid
+            name:
+              type: string
+            managers:
+              type: array
+              minItems: 1
+              maxItems: 2
+              items: 
+                $ref: '#/components/schemas/user'
+            longLat: 
+              type: array
+              items:
+                type: number
+                format: float64       
     pick-up-request:
       type: object
       properties:
@@ -89,7 +107,7 @@ components:
           type: number
           format: int8
           minimum: 1
-          maximum: 20
+          maximum: 20 # threshold variable
         status:
           type: string
           enum: [pending, attempted, completed, canceled] 
