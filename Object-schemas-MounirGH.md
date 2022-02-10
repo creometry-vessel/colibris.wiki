@@ -29,37 +29,9 @@ components:
         - id
         - phone
         - name
-    address:
-      type: object
-      properties:
-        addressType:
-          type: string
-          nullable: true
-          enum: [Appartment/Floor, compound/building, House]
-        LocationType:
-          type: string
-          nullable: true
-          enum: [professional, residential]
-        streetNumber:
-          type: number
-          format: int16
-          nullable: true
-        streetName:
-          type: string
-          nullable: true
-        state:
-          type: string
-          enum: [states]
-        city: 
-          type: string
-          enum: [cities]
-        zipCode:
-          type: number
-          format: int16     
+         
     location:
-      allOf:
-        - $ref: '#/components/schemas/address'
-        - type: object
+        type: object
           properties:
             id: 
               type: string
