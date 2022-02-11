@@ -1,3 +1,11 @@
+
+There will be 4 APIs with multiple paths (TBD):
+`/user` manages users and address ressources
+`/schedule` manages pick-up request (a.k.a. appointment) resources
+`/zone' access to Colibris' _zoning_ and _week schedule_
+'/rating' create and list ratings _byUserId_ or _pick-up-request-Id_
+
+
 ```
 components:
   schemas:
@@ -103,7 +111,7 @@ components:
           nullable: true
           items:
             $ref: '#/components/schemas/user'
-        rank:
+        waypointRank:
           nullable: true
           type: number
           format: int8
@@ -112,7 +120,7 @@ components:
         status:
           type: string
           enum: [pending, attempted, completed, canceled] 
-        count:
+        attempts:
           type: number
           format: int8
           nullable: true
@@ -127,7 +135,7 @@ components:
         pick-up-requestId:
           type: string
           format: uuid
-        useId:
+        userId:
           type: string
           format: uuid
           nullable: true
