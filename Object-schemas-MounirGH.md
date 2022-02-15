@@ -157,4 +157,17 @@ components:
           format: int8
           minimum: 1
           maximum: 5
+
+
+zone:
+      type: object
+      properties:
+        day:
+          type: int8
+          minimum: 0
+          maximum: 6
+        coverage:
+          type: array
+          items:
+            type: string
 ```
