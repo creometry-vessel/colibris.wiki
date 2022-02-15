@@ -159,7 +159,7 @@ components:
           maximum: 5
 
 
-zone:
+    zone:
       type: object
       properties:
         day:
