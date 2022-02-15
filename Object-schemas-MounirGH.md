@@ -1,6 +1,6 @@
 
 There will be 4 APIs with multiple paths (TBD):
-`/user` manages users and address ressources
+`/user` manages users and address resources
 `/schedule` manages pick-up request (a.k.a. appointment) resources
 `/zone' access to Colibris' _zoning_ and _week schedule_
 '/rating' create and list ratings _byUserId_ or _pick-up-request-Id_
@@ -96,6 +96,9 @@ components:
         creationTS:
           type: string
           format: date-time
+        createdBy:
+          type: string
+          format: username
         shift:
           type: string
           enum: [morning, afternoon]
