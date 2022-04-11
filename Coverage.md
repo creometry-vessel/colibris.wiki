@@ -10,12 +10,9 @@ schema
     type: object
     properties:
       day:
-        type: object
-        properties:
-          day:
-            type: string
-            enum: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-          cities:
-            type: array
-            nullable: true //A day may not have any cities assigned. Currently, Colibris takes Thursday off.
+        type: string
+        enum: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+      cities:
+        type: array
+        nullable: true //A day may not have any cities assigned. Currently, Colibris takes Thursday off.
 ```
