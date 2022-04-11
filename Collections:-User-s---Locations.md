@@ -88,10 +88,10 @@ schemas:
       streetNumber:
         type: number
         format: int16
-        nullable: true    //street number may not be found and the street number can be omitted in favor of 'LongLat'
+        nullable: true    //street number may not be found and can be omitted in favor of 'LongLat'
       streetName:
         type: string
-        nullable: true    //street number may not be found and the street number can be omitted in favor of 'LongLat'
+        nullable: true    //street number may not be found and can be omitted in favor of 'LongLat'
       state:
         type: string
         enum: [states]
@@ -107,13 +107,13 @@ Location type allows filtering locations by type for insights and analytics */
 ```
 Based on the locations type, the customer may precise further; 
 * Professional: 
-> Front street (store)
-> Office/Floor
-> Buiding
+> * Front street (store)
+> * Office/Floor
+> * Buiding
 * Residential: 
-> Apartment
-> House
-> Residential compound (can be an entire residential compound managed by the syndic as one location)
+> * Apartment
+> * House
+> * Residential compound (can be an entire residential compound managed by the syndic as one location)
 ```
       addressType:
         type: string
@@ -125,7 +125,14 @@ Location name allows customers to give labels to the locations they manage. e.g.
         type: string
         nullable: true
 ```
+### Required fields
+```
+    required:
+      - id
+      - LongLat
+      - city
+      - State        
+      - locationType
+```    
 
-        
-
-    
+   
